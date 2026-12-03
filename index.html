@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en" style="background:#000">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>LivingPavilion – Louis Vuitton × Murakami AR concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#000;--fg:#fff;--fg2:rgba(255,255,255,.7);--fg3:rgba(255,255,255,.46);--stroke:rgba(255,255,255,.16);--glass:rgba(255,255,255,.07);
+--font:"Inter","Noto Sans Devanagari","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);overflow:hidden;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 45%,rgba(255,255,255,.08));backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+border:1px solid var(--stroke);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 12px 40px rgba(0,0,0,.5)}
+/* floating chrome */
+.brand,.navpill,.langpill{position:fixed;top:14px;z-index:40;display:flex;align-items:center;border-radius:999px;padding:5px}
+.brand{left:16px;gap:8px;padding:6px 16px 6px 8px;font-weight:600;font-size:14px;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+.navpill{left:50%;transform:translateX(-50%);gap:2px}
+.navpill button,.langpill button{padding:8px 16px;border-radius:999px;color:var(--fg2);font-size:14px;font-weight:500;transition:background .2s,color .2s;white-space:nowrap}
+.navpill button:hover,.langpill button:hover{color:#fff}
+.navpill button[aria-current=true],.langpill button[aria-pressed=true]{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.langpill{right:16px}.langpill button{padding:8px 12px}
+/* views */
+main{position:fixed;inset:0;z-index:1}
+.view{position:absolute;inset:0;overflow:auto;padding:104px 20px 56px;display:none}
+.view.on{display:block}
+#v-explore,#v-product{padding:0;overflow:hidden}
+.wrap{max-width:1120px;margin:0 auto}
+.phead{text-align:center;margin:0 auto 52px;max-width:720px}
+.eyebrow{font-size:14px;color:var(--fg3);font-weight:500;margin-bottom:14px}
+h1.page{font-size:clamp(2.2rem,5.6vw,3.8rem);font-weight:650;letter-spacing:-.035em;line-height:1.05;text-wrap:balance;background:linear-gradient(100deg,#fff 0%,#ffd1e1 38%,#c4ecfb 68%,#fff3b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1rem,1.7vw,1.2rem);color:var(--fg2);line-height:1.55;margin-top:18px;font-weight:400}
+.section{margin-top:84px}
+.section>h2{text-align:center;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:620;letter-spacing:-.025em;margin-bottom:30px}.section>h2::after{content:"";display:block;width:60px;height:4px;border-radius:4px;margin:14px auto 0;background:linear-gradient(90deg,#ff5c8a,#ffd60a,#4cc9f0,#7b5cff)}
+footer.foot{text-align:center;color:var(--fg3);font-size:13px;line-height:1.7;margin:96px auto 0;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);max-width:720px}
+/* buttons */
+.b{border:1px solid var(--stroke);background:rgba(255,255,255,.09);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;font-size:14px;transition:background .2s,transform .2s;white-space:nowrap}
+.b:hover{background:rgba(255,255,255,.18)}
+.b.prim{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.b.prim:hover{background:rgba(255,255,255,.86)}
+.b[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* explore */
+model-viewer{width:100%;height:100%;background:radial-gradient(55% 45% at 18% 22%,rgba(255,92,138,.2),transparent 62%),radial-gradient(50% 45% at 86% 28%,rgba(91,192,235,.17),transparent 62%),radial-gradient(45% 40% at 60% 92%,rgba(123,92,255,.16),transparent 62%),radial-gradient(120% 90% at 50% 18%,#2a2a2f 0,#0c0c0e 58%,#000 100%);--progress-bar-color:transparent}
+#loader{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#000;color:var(--fg2);font-size:14px;transition:opacity .5s;z-index:3}
+#loader.done{opacity:0;pointer-events:none}
+#bar{width:200px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin:0 auto}
+#bar i{display:block;height:100%;width:0;background:#fff}
+.hint{position:absolute;left:50%;top:76px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;font-size:13px;color:var(--fg2);pointer-events:none;transition:opacity .6s;z-index:4;white-space:nowrap}
+.hint.off{opacity:0}
+.dock{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0));transform:translateX(-50%);z-index:5;display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;max-width:calc(100% - 20px);flex-wrap:wrap;justify-content:center}
+.dock .b{background:transparent;border-color:transparent}
+.dock .b:hover{background:rgba(255,255,255,.14)}
+.dock .b.prim{background:#fff;color:#000}
+.rf{display:flex;align-items:center;gap:10px;padding:0 10px 0 14px;font-size:14px;color:var(--fg2);font-weight:500}
+.sw{width:46px;height:28px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;transition:background .25s;flex:none}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-checked=true]{background:#34c759}.sw[aria-checked=true] i{transform:translateX(18px)}
+#noar{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0));transform:translateX(-50%);padding:9px 16px;border-radius:16px;font-size:13px;color:var(--fg2);max-width:min(460px,calc(100% - 24px));text-align:center;display:none;z-index:4}
+.sheet{position:absolute;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0));width:min(390px,calc(100% - 32px));border-radius:26px;padding:20px 22px;display:none;z-index:6}
+.sheet.on{display:block;animation:pop .28s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{transform:translateY(10px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.sheet h2,.psheet h2{font-size:1.4rem;font-weight:620;letter-spacing:-.02em;margin-bottom:6px}
+.sheet p,.psheet p{color:var(--fg2);line-height:1.55;font-size:15px;margin:6px 0 14px}
+.sheet .tag{font-size:12px;color:var(--fg3);margin:12px 0 0}
+.xbtn{position:absolute;top:12px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);font-size:18px;line-height:28px;color:var(--fg2)}
+.swatch{display:flex;gap:8px;align-items:center;margin:2px 0 14px}
+.swatch button{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.swatch button[aria-pressed=true]{box-shadow:0 0 0 3px #000,0 0 0 5px #fff}
+.swatch svg{width:60px;height:60px;margin-right:6px}
+/* hotspot flowers */
+.hs{width:48px;height:48px;padding:0;position:relative;transition:opacity .25s,transform .2s}
+.hs svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.hs:not([data-visible]){opacity:.14;pointer-events:none}
+.hs:hover{transform:scale(1.18)}
+.pt{transform-origin:50px 50px;animation:bloom .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes bloom{from{transform:rotate(var(--r)) scale(0)}to{transform:rotate(var(--r)) scale(1)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+/* product viewer */
+#pback{position:absolute;top:76px;left:16px;z-index:5;padding:9px 18px}
+#ploader{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;background:#000;color:var(--fg2);font-size:14px;z-index:3}
+.psheet{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0));width:min(560px,calc(100% - 24px));border-radius:28px;padding:22px 24px;z-index:5;text-align:center}
+.psheet .row{justify-content:center}
+/* products */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.pcard{border-radius:30px;padding:14px 14px 22px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.9,.3,1),border-color .3s}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
+.frame{aspect-ratio:1/1;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:radial-gradient(70% 62% at 50% 42%,color-mix(in srgb,var(--c,#fff) 46%,transparent),transparent 74%),radial-gradient(70% 60% at 50% 38%,rgba(255,255,255,.12),rgba(255,255,255,.02) 70%),rgba(0,0,0,.4);
+display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.frame img{width:86%;height:86%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.9,.3,1);filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.pcard:hover .frame img{transform:scale(1.06) rotate(-1.5deg)}
+.frame svg{width:42%}
+.chip{position:absolute;left:12px;top:12px;font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);color:var(--fg2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:1}
+.pbody{padding:20px 12px 0;text-align:center;display:flex;flex-direction:column;flex:1}
+.pbody h3{font-size:1.25rem;font-weight:620;letter-spacing:-.02em}
+.pbody p{color:var(--fg2);line-height:1.55;font-size:15px;margin:8px 0 20px;flex:1}
+.pbody .row{justify-content:center}
+/* garden */
+.ring{--p:0;width:136px;height:136px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:conic-gradient(transparent calc(var(--p)*1%),#1c1c1f 0),conic-gradient(#ff5c8a,#f4a261,#ffd60a,#6ab04c,#4cc9f0,#7b5cff,#ff5c8a);box-shadow:0 0 60px -10px rgba(255,92,138,.45)}
+.ring div{width:112px;height:112px;border-radius:50%;background:#0a0a0b;display:grid;place-items:center;font-size:2rem;font-weight:620;letter-spacing:-.03em}
+.ring small{font-size:1rem;color:var(--fg3);font-weight:500}
+.garden{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:700px;margin:0 auto}
+.slot{border-radius:24px;padding:16px 10px 12px;text-align:center}
+.slot svg{width:78%;display:block;margin:0 auto 10px}
+.slot span{font-size:12px;color:var(--fg2);line-height:1.3;display:block}
+.slot.lock svg{filter:grayscale(1);opacity:.22}.slot.lock span{color:var(--fg3)}
+/* about */
+.hero-card{border-radius:32px;padding:clamp(24px,4vw,44px);text-align:center;max-width:820px;margin:0 auto}
+.hero-card p{font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.6;color:var(--fg2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{--c:#fff;position:relative;overflow:hidden;border-radius:26px;padding:28px 22px 26px;text-align:center;transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s}.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 26px 60px -24px var(--c)}
+.card .n{width:38px;height:38px;border-radius:50%;background:var(--c,#fff);color:#111;display:grid;place-items:center;margin:0 auto 16px;font-weight:700;font-size:15px}
+.card h3{font-size:1.1rem;font-weight:620;letter-spacing:-.015em;margin-bottom:8px}
+.card p{color:var(--fg2);font-size:15px;line-height:1.55}
+.badge{display:inline-block;margin-top:22px;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;color:#000}
+.disc{max-width:640px;margin:28px auto 0;text-align:center;color:var(--fg3);font-size:13px;line-height:1.6}
+/* colour & character */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:72vmax;height:72vmax;border-radius:50%;background:radial-gradient(circle,var(--ac) 0,transparent 62%);animation:drift 26s ease-in-out infinite alternate;will-change:transform}
+.aurora i:nth-child(1){--ac:rgba(255,92,138,.42);left:-24vmax;top:-30vmax}
+.aurora i:nth-child(2){--ac:rgba(76,201,240,.32);right:-30vmax;top:4vh;animation-duration:32s}
+.aurora i:nth-child(3){--ac:rgba(123,92,255,.34);left:12vw;bottom:-40vmax;animation-duration:38s}
+.aurora i:nth-child(4){--ac:rgba(255,214,10,.2);right:0;bottom:-36vmax;width:50vmax;height:50vmax;animation-duration:30s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8vmax,5vmax,0) scale(1.15)}}
+.eyebrow::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:-1px;background:conic-gradient(#e63946,#f4a261,#ffd60a,#6ab04c,#4cc9f0,#7b5cff,#e63946)}
+.pcard{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 60px -34px var(--c,#fff)}
+.slot{transition:transform .3s,box-shadow .3s}
+.slot:not(.lock){box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 44px -18px var(--c,#fff)}
+.slot:not(.lock):hover{transform:translateY(-3px) rotate(-1.5deg)}
+.herof{width:92px;height:92px;display:block;margin:0 auto 20px}
+.hero-card{border-color:rgba(255,255,255,.22)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:820px;margin:18px auto 0}
+.stat{border-radius:24px;padding:20px 12px;text-align:center}
+.stat b{display:block;font-size:2.4rem;font-weight:650;letter-spacing:-.04em;line-height:1.1;background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--fg2)}
+#v-explore.roofon .hs.in{opacity:0!important;pointer-events:none}
+/* welcome */
+#welcome{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-x:hidden;overflow-y:auto;background:#000;transition:opacity .7s,visibility .7s}
+#welcome.gone{opacity:0;visibility:hidden}
+#welcome.gone .slide{animation-play-state:paused}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:cycle 36s infinite;animation-delay:calc(var(--i)*6s);will-change:transform,opacity}
+@keyframes cycle{0%{opacity:0;transform:scale(1.04)}3.5%{opacity:1}16.7%{opacity:1}20.4%{opacity:0;transform:scale(1.17)}100%{opacity:0;transform:scale(1.17)}}
+.shade{position:fixed;inset:0;background:radial-gradient(75% 65% at 50% 46%,rgba(0,0,0,.4),rgba(0,0,0,.74)),linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.5))}.slide{position:fixed}
+.wc{position:relative;z-index:2;flex:1 0 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,20px);padding:88px 20px 20px}
+#bigflower{width:min(34vmin,210px);height:auto;flex:none;filter:drop-shadow(0 12px 40px rgba(0,0,0,.6))}
+#welcome h1{font-size:clamp(2.3rem,min(10vw,12vh),5rem);font-weight:650;letter-spacing:-.04em;line-height:1.02}
+#welcome .kicker{padding:7px 16px;border-radius:999px;font-size:13px;color:var(--fg2)}
+#welcome .tagline{max-width:30ch;color:var(--fg2);font-size:clamp(1rem,2vw,1.25rem);line-height:1.5;text-wrap:balance}
+#welcome .langpill{position:static;transform:none;padding:4px}
+#welcome .go{padding:14px 30px;font-size:16px;margin-top:6px}
+#welcome .credit{position:relative;z-index:2;flex:none;padding:14px 20px calc(18px + env(safe-area-inset-bottom,0));font-size:12px;color:var(--fg3)}
+#toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-14px);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:70}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* shop / tour / tint */
+.sheet{max-height:calc(100% - 190px);overflow:auto}
+.psheet{max-height:72vh;overflow:auto}
+.shopbox{display:none;margin:12px 0 4px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-align:left}
+.shopbox.on{display:block}
+.shopbox .nm{font-weight:620;font-size:15px}
+.shopbox .code{font-size:12px;color:var(--fg3);margin-top:2px}
+.shopbox .pr{font-size:1.6rem;font-weight:650;letter-spacing:-.03em;margin:8px 0 4px}
+.shopbox .pr.no{font-size:1rem;font-weight:500;color:var(--fg2)}
+.shopbox .tagm{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--fg2)}
+.shopbox .note{font-size:11.5px;color:var(--fg3);line-height:1.5;margin:10px 0 12px}
+.shopbox a.b{display:inline-block;text-decoration:none}
+.tourbar{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;max-width:calc(100% - 20px)}
+.tourbar.on{display:flex}
+.tourbar span{font-size:13px;color:var(--fg2);padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.tourbar button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);font-size:18px;line-height:1}
+.tourbar .stop{width:auto;border-radius:999px;padding:0 14px;font-size:13px;font-weight:600;background:#fff;color:#000}
+.tint{display:flex;gap:10px;align-items:center;margin:2px 0 14px}
+.psheet .tint{justify-content:center}
+.tint button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.tint button[aria-pressed=true]{box-shadow:0 0 0 3px #000,0 0 0 5px #fff}
+/* performance: no live blur over the 3D canvas or the moving montage */
+.brand,.navpill,.langpill,#toast,#v-explore .glass,#v-product .glass,#welcome .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(135deg,rgba(70,70,78,.84),rgba(26,26,30,.8))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 8px 24px rgba(0,0,0,.45)!important}
+body.canvas .aurora{display:none}
+#v-explore.far .hs.in{opacity:0!important;pointer-events:none}
+@media (max-width:760px){
+ .brand span{display:none}.brand{padding:6px}
+ .navpill{left:64px;right:12px;transform:none;justify-content:space-between;top:14px}
+ .navpill button{padding:8px 10px;font-size:13px;flex:1}
+ .langpill{top:66px;right:12px}
+ .langpill button{padding:6px 10px;font-size:13px}
+ .view{padding-top:116px}
+ .hint{top:116px}#pback{top:116px}
+ .garden{grid-template-columns:repeat(3,1fr)}
+ .sheet{right:50%;transform:translateX(50%);bottom:calc(92px + env(safe-area-inset-bottom,0))}.sheet.on{animation:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body style="background:#000">
+
+<div class="brand glass"><svg id="brandflower" viewBox="0 0 100 100" aria-hidden="true"></svg><span>LivingPavilion</span></div>
+<nav class="navpill glass" aria-label="Pages">
+  <button data-v="explore" data-i="nExplore"></button>
+  <button data-v="products" data-i="nProducts"></button>
+  <button data-v="garden" data-i="nGarden"></button>
+  <button data-v="about" data-i="nAbout"></button>
+</nav>
+<div class="langpill glass" role="group" aria-label="Language" id="mainlang">
+  <button data-l="en">EN</button><button data-l="hi">हिं</button><button data-l="ta">த</button>
+</div>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<main>
+  <section class="view on" id="v-explore">
+    <model-viewer id="mv" data-src="lv_pavilion_web.glb" alt="3D model of the Louis Vuitton × Murakami pavilion"
+      camera-controls touch-action="pan-y" interaction-prompt="none"
+      camera-orbit="-22deg 58deg auto" min-camera-orbit="auto 8deg 2m" max-camera-orbit="auto 88deg auto"
+      shadow-intensity="1" shadow-softness="0.9" exposure="1" tone-mapping="neutral" environment-image="neutral" loading="eager"
+      ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"></model-viewer>
+    <div id="loader"><div data-i="loading"></div><div id="bar"><i></i></div></div>
+    <div class="hint glass" id="hint" data-i="hint"></div>
+    <div class="tourbar glass" id="tourBar"><button id="tPrev" aria-label="Previous">‹</button><span id="tourLbl"></span><button id="tNext" aria-label="Next">›</button><button class="stop" id="tStop" data-i="tourStop"></button></div>
+    <div class="sheet glass" id="sheet" role="dialog" aria-live="polite"></div>
+    <div id="noar" class="glass" data-i="noAR"></div>
+    <div class="dock glass">
+      <button class="b prim" id="tourBtn" data-i="tour"></button>
+      <button class="b prim" id="arLife" data-i="arLife" hidden></button>
+      <button class="b" id="arTable" data-i="arTable" hidden></button>
+      <button class="b" id="reset" data-i="reset"></button>
+      <div class="rf"><span data-i="roof"></span><button class="sw" id="roofSw" role="switch" aria-checked="true" aria-label="Roof"><i></i></button></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-products"><div class="wrap">
+    <header class="phead"><div class="eyebrow" data-i="pEyebrow"></div><h1 class="page" data-i="pTitle"></h1><p class="lead" data-i="pLead"></p></header>
+    <div class="pgrid" id="prodGrid"></div>
+    <footer class="foot" data-foot></footer>
+  </div></section>
+
+  <section class="view" id="v-product">
+    <model-viewer id="pmv" alt="" camera-controls auto-rotate auto-rotate-delay="1200" interaction-prompt="none"
+      shadow-intensity="1" shadow-softness="0.9" exposure="1" tone-mapping="neutral" environment-image="neutral" loading="eager"
+      ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"></model-viewer>
+    <div id="ploader"></div>
+    <button class="b glass" id="pback" data-i="back"></button>
+    <div class="psheet glass">
+      <h2 id="pTitle"></h2><p id="pText"></p>
+      <div class="tint" id="pTint" style="display:none"></div>
+      <div class="row"><button class="b prim" id="pStore" data-i="inStore"></button><button class="b" id="pPrice" data-i="priceBtn"></button><button class="b" id="pAR" data-i="arProd" hidden></button><button class="b" id="pListen" data-i="listen"></button></div>
+      <div class="shopbox" id="pShop"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-garden"><div class="wrap">
+    <header class="phead"><div class="eyebrow" data-i="gEyebrow"></div><h1 class="page" data-i="gTitle"></h1><p class="lead" data-i="gLead"></p></header>
+    <div class="ring" id="ring"><div id="ringTxt"></div></div>
+    <p class="lead" id="gCount" style="text-align:center;margin:0 auto 34px;font-size:1rem"></p>
+    <div class="garden" id="garden"></div>
+    <div class="row" style="justify-content:center;margin-top:34px"><button class="b prim" id="share" data-i="share"></button></div>
+    <footer class="foot" data-foot></footer>
+  </div></section>
+
+  <section class="view" id="v-about"><div class="wrap">
+    <header class="phead"><div class="eyebrow" data-i="aEyebrow"></div><h1 class="page" data-i="aTitle"></h1></header>
+    <div class="hero-card glass"><svg class="herof" id="herof" viewBox="0 0 100 100" aria-hidden="true"></svg><p id="aStory"></p></div>
+    <div class="stats" id="stats"></div>
+    <div class="section"><h2 data-i="howH"></h2><div class="cards" id="howCards"></div></div>
+    <div class="section"><h2 data-i="aiH"></h2><div class="cards" id="aiCards"></div>
+      <div style="text-align:center"><span class="badge" data-i="aiTag"></span></div></div>
+    <p class="disc" id="aDisc"></p>
+    <footer class="foot" data-foot></footer>
+  </div></section>
+</main>
+
+<div id="welcome">
+  <div class="slide" style="--i:0;background-image:url(img/store/s1.jpg)"></div>
+  <div class="slide" style="--i:1;background-image:url(img/store/s2.jpg)"></div>
+  <div class="slide" style="--i:2;background-image:url(img/store/s3.jpg)"></div>
+  <div class="slide" style="--i:3;background-image:url(img/store/s4.jpg)"></div>
+  <div class="slide" style="--i:4;background-image:url(img/store/s5.jpg)"></div>
+  <div class="slide" style="--i:5;background-image:url(img/store/s6.jpg)"></div>
+  <div class="shade"></div>
+  <div class="wc">
+    <svg id="bigflower" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <div class="kicker glass">Louis Vuitton × Takashi Murakami · AR concept</div>
+    <h1>LivingPavilion</h1>
+    <p class="tagline" data-i="tagline"></p>
+    <div class="langpill glass" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="ta">தமிழ்</button></div>
+    <button class="b prim go" id="enter" data-i="enter"></button>
+  </div>
+  <div class="credit">A student concept by Sharmad Kelkar · NIFT Fashion Communication · AR, VR &amp; AI</div>
+</div>
+<div id="toast" class="glass" role="status"></div>
+
+<script>
+// ---------- Content (edit text here) ----------
+const T={
+en:{nExplore:"Explore",nProducts:"Products",nGarden:"Garden",nAbout:"About",enter:"Enter the Pavilion",
+ tagline:"Scan the pavilion and the Murakami flowers wake up.",loading:"Loading the pavilion…",hint:"Drag to orbit · tap a flower",
+ arLife:"Place at home – life size",arTable:"On my table – miniature",reset:"Reset view",roof:"Roof",roofOff:"Roof hidden for a clearer view",
+ noAR:"AR isn’t available on this device. The 3D orbit view works the same, with all hotspots.",
+ listen:"Listen",stop:"Stop",collect:"Collect flower",collected:"Collected",close:"Close",show3d:"Show in 3D",got:"New flower in your garden",
+ back:"Back to products",inStore:"View in store",arProd:"View in my space",noModel:"Model file not found:",
+ welcomeLine:"Welcome to the Living Pavilion. Tap any flower to explore.",
+ pEyebrow:"The collection",pTitle:"Six pieces, one pavilion",pLead:"Open any piece on its own in 3D, or jump to where it sits in the store.",
+ gEyebrow:"Your progress",gTitle:"Your flower garden",gLead:"Every flower you find grows your garden. Collect all 12.",
+ gCount:n=>`${n} of 12 flowers collected`,share:"Make share card",kAr:"Try AR",kShare:"Share your garden",kAbout:"Read the story",
+ aEyebrow:"The project",aTitle:"A store that tells its own story",
+ aStory:"Louis Vuitton and the Japanese artist Takashi Murakami first collaborated in 2002–03 with the Monogram Multicolore line. Its colourful, playful language breaks the seriousness of luxury. This pavilion imagines that world as a story you can walk through, on your phone or at home.",
+ howH:"How it works",statP:"Products",statH:"Hotspots",statL:"Languages",statF:"Flowers",tour:"Take the tour",tourStop:"Stop",tourLbl:(i,n,s)=>`Stop ${i} of ${n} · ${s}`,tourDone:"Tour complete. Tap any flower to look closer.",priceBtn:"Price & shop",viewLV:"View on louisvuitton.com",seeSite:"See the price on louisvuitton.com",mExact:"The real product",mClose:"Closest real piece in the collection",mColl:"The real collection",mrp:"MRP incl. taxes, LV India, checked Dec 2026",shopDisc:"Student concept, not affiliated with Louis Vuitton. Prices change, so confirm on the official site.",
+ how:[["Explore in 3D","Orbit the pavilion and tap the flowers for the story behind each piece."],["Place it anywhere","Put the store on your table, or walk through it at life size, in AR."],["Collect and share","Find 12 flowers, grow your garden and share the card."]],
+ aiH:"Built with AI, checked by a human",
+ ai:[["Flower art","Text-to-image tools for original smiling flowers and wallpapers."],["3D props","Image-to-3D tools for characters and props, cleaned up in Blender."],["Words","Narration and product text written with an AI assistant, then fact-checked."],["Voice","Text-to-speech in English, Hindi and Tamil. Real AI voice files can be dropped in."]],
+ aiTag:"AI-assisted content, human-checked",aDisc:"A student concept for AR, VR & AI at NIFT, Fashion Communication. It is not an official Louis Vuitton or Takashi Murakami product."},
+hi:{nExplore:"खोजें",nProducts:"उत्पाद",nGarden:"बगीचा",nAbout:"परिचय",enter:"पवेलियन में प्रवेश करें",
+ tagline:"पवेलियन को स्कैन करें और मुराकामी के फूल जाग उठते हैं।",loading:"पवेलियन लोड हो रहा है…",hint:"घुमाने के लिए खींचें · फूल पर टैप करें",
+ arLife:"घर में रखें – वास्तविक आकार",arTable:"मेज़ पर – छोटा रूप",reset:"व्यू रीसेट करें",roof:"छत",roofOff:"साफ़ दृश्य के लिए छत छिपाई गई",
+ noAR:"इस डिवाइस पर AR उपलब्ध नहीं है। 3D व्यू में सभी हॉटस्पॉट पहले की तरह काम करते हैं।",
+ listen:"सुनें",stop:"रोकें",collect:"फूल इकट्ठा करें",collected:"इकट्ठा हो गया",close:"बंद करें",show3d:"3D में देखें",got:"आपके बगीचे में नया फूल",
+ back:"उत्पादों पर वापस",inStore:"स्टोर में देखें",arProd:"मेरी जगह में देखें",noModel:"मॉडल फ़ाइल नहीं मिली:",
+ welcomeLine:"लिविंग पवेलियन में आपका स्वागत है। किसी भी फूल पर टैप करके देखें।",
+ pEyebrow:"संग्रह",pTitle:"छह चीज़ें, एक पवेलियन",pLead:"किसी भी चीज़ को अकेले 3D में खोलें, या देखें कि वह स्टोर में कहाँ रखी है।",
+ gEyebrow:"आपकी प्रगति",gTitle:"आपका फूलों का बगीचा",gLead:"आपको मिला हर फूल आपके बगीचे को बढ़ाता है। सभी 12 इकट्ठा करें।",
+ gCount:n=>`12 में से ${n} फूल इकट्ठा हुए`,share:"शेयर कार्ड बनाएँ",kAr:"AR आज़माएँ",kShare:"अपना बगीचा साझा करें",kAbout:"कहानी पढ़ें",
+ aEyebrow:"परियोजना",aTitle:"एक स्टोर जो अपनी कहानी खुद सुनाता है",
+ aStory:"लुई वुइटन और जापानी कलाकार ताकाशी मुराकामी ने 2002–03 में मोनोग्राम मल्टीकलर लाइन के साथ पहली बार साथ काम किया। इसकी रंगीन और चंचल भाषा लग्ज़री की गंभीरता को तोड़ती है। यह पवेलियन उसी दुनिया को एक ऐसी कहानी के रूप में दिखाता है जिसमें आप फ़ोन पर या घर पर घूम सकते हैं।",
+ howH:"यह कैसे काम करता है",statP:"उत्पाद",statH:"हॉटस्पॉट",statL:"भाषाएँ",statF:"फूल",tour:"टूर शुरू करें",tourStop:"रोकें",tourLbl:(i,n,s)=>`पड़ाव ${i}/${n} · ${s}`,tourDone:"टूर पूरा हुआ। करीब से देखने के लिए किसी भी फूल पर टैप करें।",priceBtn:"कीमत और खरीदें",viewLV:"louisvuitton.com पर देखें",seeSite:"कीमत louisvuitton.com पर देखें",mExact:"असली उत्पाद",mClose:"कलेक्शन का सबसे मिलता-जुलता असली उत्पाद",mColl:"असली कलेक्शन",mrp:"MRP कर सहित, LV India, दिसंबर 2026 में जाँचा",shopDisc:"यह छात्र-संकल्पना है, लुई वुइटन से संबद्ध नहीं। कीमतें बदलती हैं, आधिकारिक साइट पर पुष्टि करें।",
+ how:[["3D में घूमें","पवेलियन को घुमाकर देखें और हर चीज़ की कहानी के लिए फूलों पर टैप करें।"],["कहीं भी रखें","AR में स्टोर को मेज़ पर रखें या वास्तविक आकार में उसके अंदर घूमें।"],["इकट्ठा करें और साझा करें","12 फूल ढूँढें, अपना बगीचा बढ़ाएँ और कार्ड साझा करें।"]],
+ aiH:"AI से बना, इंसान से जाँचा हुआ",
+ ai:[["फूलों की कला","मौलिक मुस्कुराते फूलों और वॉलपेपर के लिए टेक्स्ट-टू-इमेज टूल।"],["3D वस्तुएँ","किरदारों और वस्तुओं के लिए इमेज-टू-3D टूल, Blender में साफ़ किए गए।"],["शब्द","वर्णन और उत्पाद-पाठ AI सहायक से लिखे गए, फिर तथ्यों की जाँच की गई।"],["आवाज़","अंग्रेज़ी, हिंदी और तमिल में टेक्स्ट-टू-स्पीच। असली AI आवाज़ वाली फ़ाइलें जोड़ी जा सकती हैं।"]],
+ aiTag:"AI की मदद से बनी सामग्री, मानव द्वारा जाँची गई",aDisc:"यह NIFT फ़ैशन कम्युनिकेशन के AR, VR & AI विषय के लिए एक छात्र-संकल्पना है। यह लुई वुइटन या ताकाशी मुराकामी का आधिकारिक उत्पाद नहीं है।"},
+ta:{nExplore:"ஆராய்க",nProducts:"தயாரிப்புகள்",nGarden:"தோட்டம்",nAbout:"பற்றி",enter:"பெவிலியனுக்குள் நுழையுங்கள்",
+ tagline:"பெவிலியனை ஸ்கேன் செய்யுங்கள்; முரகாமியின் பூக்கள் விழித்தெழும்.",loading:"பெவிலியன் ஏற்றப்படுகிறது…",hint:"சுழற்ற இழுக்கவும் · பூவைத் தட்டவும்",
+ arLife:"வீட்டில் வைக்க – உண்மை அளவு",arTable:"மேசையில் – சிறிய வடிவம்",reset:"காட்சியை மீட்டமை",roof:"கூரை",roofOff:"தெளிவான பார்வைக்காக கூரை மறைக்கப்பட்டது",
+ noAR:"இந்த சாதனத்தில் AR இல்லை. 3D சுழற்சிக் காட்சியில் அனைத்து இடங்களும் அதே போல் செயல்படும்.",
+ listen:"கேளுங்கள்",stop:"நிறுத்து",collect:"பூவைச் சேகரிக்கவும்",collected:"சேகரிக்கப்பட்டது",close:"மூடு",show3d:"3D-யில் காட்டு",got:"உங்கள் தோட்டத்தில் புதிய பூ",
+ back:"தயாரிப்புகளுக்குத் திரும்பு",inStore:"அங்காடியில் பார்க்க",arProd:"என் இடத்தில் பார்க்க",noModel:"மாடல் கோப்பு கிடைக்கவில்லை:",
+ welcomeLine:"லிவிங் பெவிலியனுக்கு வரவேற்கிறோம். எந்தப் பூவையும் தட்டி ஆராயுங்கள்.",
+ pEyebrow:"தொகுப்பு",pTitle:"ஆறு பொருட்கள், ஒரு பெவிலியன்",pLead:"எந்தப் பொருளையும் தனியாக 3D-யில் திறக்கலாம், அல்லது அங்காடியில் அது இருக்கும் இடத்துக்குச் செல்லலாம்.",
+ gEyebrow:"உங்கள் முன்னேற்றம்",gTitle:"உங்கள் மலர்த் தோட்டம்",gLead:"நீங்கள் கண்டுபிடிக்கும் ஒவ்வொரு பூவும் தோட்டத்தை வளர்க்கும். 12-ஐயும் சேகரியுங்கள்.",
+ gCount:n=>`12-ல் ${n} பூக்கள் சேகரிக்கப்பட்டன`,share:"பகிர்வு அட்டை உருவாக்கு",kAr:"AR முயலுங்கள்",kShare:"தோட்டத்தைப் பகிருங்கள்",kAbout:"கதையைப் படியுங்கள்",
+ aEyebrow:"திட்டம்",aTitle:"தன் கதையைத் தானே சொல்லும் அங்காடி",
+ aStory:"லூயி உய்ட்டனும் ஜப்பானிய கலைஞர் தகாஷி முரகாமியும் 2002–03-ல் மோனோகிராம் மல்டிகலர் வரிசையுடன் முதன்முதலாக இணைந்தனர். அதன் வண்ணமயமான, விளையாட்டுத்தனமான மொழி ஆடம்பரத்தின் கடுமையை உடைக்கிறது. இந்த பெவிலியன் அந்த உலகை உங்கள் தொலைபேசியிலோ வீட்டிலோ நடந்து பார்க்கக்கூடிய கதையாகக் காட்டுகிறது.",
+ howH:"இது எப்படி செயல்படுகிறது",statP:"தயாரிப்புகள்",statH:"இடங்கள்",statL:"மொழிகள்",statF:"பூக்கள்",tour:"சுற்றுப்பயணம் தொடங்கு",tourStop:"நிறுத்து",tourLbl:(i,n,s)=>`நிறுத்தம் ${i}/${n} · ${s}`,tourDone:"சுற்றுப்பயணம் முடிந்தது. நெருக்கமாகப் பார்க்க எந்தப் பூவையும் தட்டுங்கள்.",priceBtn:"விலை & வாங்க",viewLV:"louisvuitton.com-ல் பார்க்க",seeSite:"விலையை louisvuitton.com-ல் பார்க்கவும்",mExact:"உண்மைப் பொருள்",mClose:"தொகுப்பில் மிக நெருங்கிய உண்மைப் பொருள்",mColl:"உண்மைத் தொகுப்பு",mrp:"MRP வரி உட்பட, LV India, டிசம்பர் 2026-ல் சரிபார்க்கப்பட்டது",shopDisc:"இது மாணவர் கருத்துரு; லூயி உய்ட்டனுடன் தொடர்பு இல்லை. விலைகள் மாறும், அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யுங்கள்.",
+ how:[["3D-யில் ஆராயுங்கள்","பெவிலியனைச் சுழற்றிப் பாருங்கள்; ஒவ்வொரு பொருளின் கதைக்கும் பூக்களைத் தட்டுங்கள்."],["எங்கும் வைக்கலாம்","AR-ல் அங்காடியை மேசையில் வையுங்கள், அல்லது உண்மை அளவில் உள்ளே நடந்து பாருங்கள்."],["சேகரியுங்கள், பகிருங்கள்","12 பூக்களைக் கண்டுபிடித்து, தோட்டத்தை வளர்த்து, அட்டையைப் பகிருங்கள்."]],
+ aiH:"AI உதவியுடன் உருவாக்கி, மனிதர் சரிபார்த்தது",
+ ai:[["மலர் ஓவியம்","புதிய சிரிக்கும் மலர்கள் மற்றும் வால்பேப்பர்களுக்கான டெக்ஸ்ட்-டு-இமேஜ் கருவிகள்."],["3D பொருட்கள்","கதாபாத்திரங்கள், பொருட்களுக்கான இமேஜ்-டு-3D கருவிகள்; Blender-ல் சீரமைக்கப்பட்டவை."],["சொற்கள்","விளக்கமும் தயாரிப்பு உரையும் AI உதவியாளரால் எழுதப்பட்டு, உண்மைச் சரிபார்ப்பு செய்யப்பட்டவை."],["குரல்","ஆங்கிலம், இந்தி, தமிழில் டெக்ஸ்ட்-டு-ஸ்பீச். உண்மையான AI குரல் கோப்புகளைச் சேர்க்கலாம்."]],
+ aiTag:"AI உதவியுடன் உருவான உள்ளடக்கம், மனிதரால் சரிபார்க்கப்பட்டது",aDisc:"இது NIFT ஃபேஷன் கம்யூனிகேஷனின் AR, VR & AI பாடத்திற்கான மாணவர் கருத்துருவாகும். இது லூயி உய்ட்டன் அல்லது தகாஷி முரகாமியின் அதிகாரப்பூர்வ தயாரிப்பு அல்ல."}
+};
+const C={
+en:{flower:["Rainbow flower","The smiling flower greets every visitor at the entrance. Murakami’s flower motif is a signature of his Superflat style: bright colour, pop-art imagery and a smile."],
+ centre:["Centre installation","Four flower characters stand on a 12 ft platform beneath a glass cylinder and a gold ring. This is the heart of the pavilion."],
+ bag:["Multicolore Speedy","A Speedy-style bag in Monogram Multicolore, shown on a glossy red plinth."],
+ trunks:["Monogram trunks","Stacked monogram trunks recall the brand’s travel heritage. Louis Vuitton was founded in 1854 by Louis Vuitton."],
+ sneakers:["Monogram sneakers","Footwear sits on the right-hand plinth. Tap a colour to preview other colourways."],
+ charms:["Flower charm bags","Flower-print mini bags and charm bags sit on the gold curved shelves. Collect a flower for your garden."],
+ cap:["Flower-print cap","A white cap with a colourful flower-print visor from the accessories display. Turn it around in 3D and tap a colour to try it on."],
+ led:["Murakami LED wall","A 16 × 8 ft wall of printed, animated Murakami flowers. Stand in front of it for a photo."]},
+hi:{flower:["इंद्रधनुषी फूल","मुस्कुराता फूल प्रवेश द्वार पर हर आगंतुक का स्वागत करता है। फूल का यह रूप मुराकामी की सुपरफ़्लैट शैली की पहचान है: चटक रंग, पॉप-आर्ट और एक मुस्कान।"],
+ centre:["केंद्रीय इंस्टॉलेशन","12 फ़ीट के मंच पर चार फूल-पात्र काँच के सिलेंडर और सुनहरे घेरे के नीचे खड़े हैं। यही पवेलियन का केंद्र है।"],
+ bag:["मल्टीकलर स्पीडी","चमकदार लाल मंच पर मोनोग्राम मल्टीकलर शैली का स्पीडी-स्टाइल बैग।"],
+ trunks:["मोनोग्राम ट्रंक","एक-दूसरे पर रखे मोनोग्राम ट्रंक ब्रांड की यात्रा-विरासत की याद दिलाते हैं। लुई वुइटन की स्थापना 1854 में लुई वुइटन ने की थी।"],
+ sneakers:["मोनोग्राम स्नीकर्स","जूते दाएँ मंच पर रखे हैं। दूसरे रंग देखने के लिए किसी रंग पर टैप करें।"],
+ charms:["फूल वाले चार्म बैग","फूलों वाले मिनी बैग और चार्म बैग सुनहरी घुमावदार अलमारियों पर सजे हैं। अपने बगीचे के लिए एक फूल इकट्ठा करें।"],
+ cap:["फूल-प्रिंट कैप","एक्सेसरीज़ डिस्प्ले की सफ़ेद कैप, जिसके छज्जे पर रंगीन फूलों का प्रिंट है। इसे 3D में घुमाकर देखें और किसी रंग पर टैप करके आज़माएँ।"],
+ led:["मुराकामी LED दीवार","16 × 8 फ़ीट की दीवार जिस पर मुराकामी के फूलों की छपाई और एनिमेशन है। इसके सामने खड़े होकर फ़ोटो लें।"]},
+ta:{flower:["வானவில் மலர்","சிரிக்கும் மலர் நுழைவாயிலில் ஒவ்வொரு பார்வையாளரையும் வரவேற்கிறது. இந்த மலர் வடிவம் முரகாமியின் சூப்பர்ஃபிளாட் பாணியின் அடையாளம்: பளிச்சிடும் வண்ணங்கள், பாப்-ஆர்ட், ஒரு புன்னகை."],
+ centre:["மைய அமைப்பு","12 அடி மேடையில் நான்கு மலர்க் கதாபாத்திரங்கள் கண்ணாடி உருளை மற்றும் தங்க வளையத்தின் கீழ் நிற்கின்றன. இதுவே பெவிலியனின் இதயம்."],
+ bag:["மல்டிகலர் ஸ்பீடி","பளபளப்பான சிவப்பு மேடையில் மோனோகிராம் மல்டிகலர் பாணியிலான ஸ்பீடி பை."],
+ trunks:["மோனோகிராம் டிரங்குகள்","அடுக்கிய மோனோகிராம் டிரங்குகள் பிராண்டின் பயண மரபை நினைவூட்டுகின்றன. லூயி உய்ட்டன் 1854-ல் லூயி உய்ட்டனால் நிறுவப்பட்டது."],
+ sneakers:["மோனோகிராம் ஸ்னீக்கர்கள்","காலணிகள் வலப்புற மேடையில் உள்ளன. வேறு வண்ணங்களைப் பார்க்க ஒரு வண்ணத்தைத் தட்டுங்கள்."],
+ charms:["மலர் சார்ம் பைகள்","மலர் அச்சு சிறிய பைகள் மற்றும் சார்ம் பைகள் தங்க வளைவு அலமாரிகளில் உள்ளன. உங்கள் தோட்டத்திற்கு ஒரு பூவைச் சேகரியுங்கள்."],
+ cap:["மலர் அச்சு தொப்பி","துணைப்பொருள் காட்சியில் உள்ள வெள்ளைத் தொப்பி; அதன் முகப்புப் பகுதியில் வண்ணமயமான மலர் அச்சு உள்ளது. அதை 3D-யில் சுழற்றிப் பாருங்கள்; ஒரு வண்ணத்தைத் தட்டி முயன்று பாருங்கள்."],
+ led:["முரகாமி LED சுவர்","முரகாமியின் மலர்கள் அச்சிடப்பட்ட, அசையும் 16 × 8 அடி சுவர். அதன் முன் நின்று புகைப்படம் எடுங்கள்."]}
+};
+const CAT={en:{bag:"Handbags",trunks:"Hard luggage",charms:"Small bags & charms",sneakers:"Footwear",cap:"Accessories",centre:"Art & collectibles"},
+ hi:{bag:"हैंडबैग",trunks:"हार्ड लगेज",charms:"छोटे बैग और चार्म",sneakers:"जूते",cap:"एक्सेसरीज़",centre:"कला और संग्रहणीय"},
+ ta:{bag:"கைப்பைகள்",trunks:"கடின பயணப்பெட்டிகள்",charms:"சிறிய பைகள், சார்ம்கள்",sneakers:"காலணிகள்",cap:"துணைப்பொருட்கள்",centre:"கலை, சேகரிப்பு"}};
+// Hotspot positions in metres (glTF space: x right, y up, z toward the facade). Tweak here if one looks off.
+const H=[
+ {id:"flower",p:[-4.27,1.15,6.37],n:[0,0,1],out:1},
+ {id:"centre",p:[0,2.15,0.09],n:[0,1,0]},
+ {id:"bag",p:[-3.36,1.52,-2.09],n:[0,1,0]},
+ {id:"trunks",p:[2.26,1.49,3.0],n:[0,1,0]},
+ {id:"sneakers",p:[3.02,1.68,-2.57],n:[0,1,0],tint:1},
+ {id:"charms",p:[-2.56,1.18,3.37],n:[0,1,0]},
+ {id:"cap",p:[-4.54,1.64,5.4],n:[0,1,0],tint:1},
+ {id:"led",p:[0,1.57,-5.6],n:[0,0,1]}];
+// Standalone product models: put each file in the models/ folder (posters live in img/products/)
+const PM={bag:"models/speedy-bag.glb",trunks:"models/trunks.glb",charms:"models/flower-charm-bag.glb",sneakers:"models/sneakers.glb",cap:"models/cap.glb",centre:"models/centre-flowers.glb"};
+const SW=["#ff5c8a","#5bc0eb","#ffd60a","#6ab04c","#ffffff"];
+const PAL=[["#e63946","#f4a261"],["#ff5c8a","#ffd6e0"],["#5bc0eb","#bfe9fb"],["#ffd60a","#fff1a8"],["#6ab04c","#c5e8b0"],["#7b5cff","#d3c9ff"],
+ ["#f4a261","#ffe0c2"],["#e63946","#ffd60a"],["#4cc9f0","#ff5c8a"],["#6ab04c","#ffd60a"],["#c9a24b","#fff4d1"],["#ffffff","#bdbdbd"]];
+const KEYS=["flower","centre","bag","trunks","sneakers","charms","cap","led","ar","listen","share","about"];
+const RAINBOW=["#e63946","#f4a261","#ffd60a","#6ab04c","#4cc9f0","#7b5cff"];
+const COLS=["#ff5c8a","#5bc0eb","#ffd60a","#6ab04c"];
+const PCOL=["#ff5c8a","#c9a24b","#4cc9f0","#7b5cff","#ffd60a","#6ab04c"];
+
+// ---------- State ----------
+let lang="en",got=new Set(),roofOn=true,roofMats=[];
+try{got=new Set(JSON.parse(localStorage.getItem("lp_got")||"[]"))}catch(e){}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],t=k=>T[lang][k];
+const mv=$("#mv"),pmv=$("#pmv"),sheet=$("#sheet");
+// Quick lighting tests without editing code, e.g. index.html?exposure=0.7&tone-mapping=agx
+const _q=new URLSearchParams(location.search);
+["exposure","shadow-intensity","shadow-softness","tone-mapping","environment-image"].forEach(k=>{if(_q.has(k)){mv.setAttribute(k,_q.get(k));pmv.setAttribute(k,_q.get(k))}});
+
+// ---------- Helpers ----------
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2400)}
+function unlock(k){if(got.has(k))return false;got.add(k);try{localStorage.setItem("lp_got",JSON.stringify([...got]))}catch(e){}toast(t("got"));renderGarden();return true}
+const face=`<circle cx="50" cy="50" r="17" fill="#fff"/><circle cx="50" cy="50" r="13" fill="#ffd60a"/><circle cx="45" cy="46" r="2" fill="#2b0f14"/><circle cx="55" cy="46" r="2" fill="#2b0f14"/><path d="M43 53q7 8 14 0" stroke="#2b0f14" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+function rainbowFlower(){let s="";for(let i=0;i<12;i++)s+=`<ellipse class="pt" style="--i:${i};--r:${i*30}deg" cx="50" cy="20" rx="9.5" ry="18" fill="${RAINBOW[i%6]}"/>`;return s+face}
+function flowerSVG(p){let s="";for(let i=0;i<8;i++)s+=`<ellipse cx="50" cy="22" rx="11" ry="19" fill="${i%2?p[0]:p[1]}" transform="rotate(${i*45} 50 50)"/>`;return `<svg viewBox="0 0 100 100" aria-hidden="true">${s}${face}</svg>`}
+function bagSVG(c){return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 24c0-12 20-12 20 0" fill="none" stroke="#fff" stroke-width="3"/><rect x="8" y="24" width="48" height="32" rx="8" fill="${c}" stroke="#fff" stroke-width="2.5"/><circle cx="27" cy="38" r="2" fill="#111"/><circle cx="37" cy="38" r="2" fill="#111"/><path d="M27 44q5 5 10 0" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+const posterOf=id=>PM[id].replace("models/","img/products/").replace(".glb",".png");
+
+// ---------- Narration: every line plays once; Listen toggles; nothing loops ----------
+let current=null,speakingKey=null;const spokenAuto=new Set();
+function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}if(current){current.pause();current=null}speakingKey=null;$$("[data-listen]").forEach(b=>b.textContent=t("listen"))}
+async function speak(id,text,auto){
+  const key=lang+":"+id;
+  if(auto){if(spokenAuto.has(key))return;spokenAuto.add(key)}
+  else if(speakingKey===key){stopSpeech();return}
+  stopSpeech();speakingKey=key;
+  $$("[data-listen]").forEach(b=>b.textContent=t("stop"));
+  const done=()=>{if(speakingKey===key){speakingKey=null;$$("[data-listen]").forEach(b=>b.textContent=t("listen"))}};
+  let url=`audio/${lang}_${id}.mp3`,ok=false;
+  try{const r=await fetch(url,{method:"HEAD"});ok=r.ok&&/audio/.test(r.headers.get("content-type")||"")}catch(e){}
+  if(speakingKey!==key)return;
+  if(ok){const a=new Audio(url);current=a;a.onended=done;a.onerror=done;a.play().catch(done)}
+  else if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(text);u.lang={en:"en-IN",hi:"hi-IN",ta:"ta-IN"}[lang];u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+  else done();
+}
+addEventListener("pagehide",stopSpeech);
+
+// ---------- Roof toggle (hides/shows the roof slab and ceiling fixtures) ----------
+function findRoof(){const ms=(mv.model&&mv.model.materials)||[];roofMats=ms.filter(m=>m.name&&m.name.startsWith("ROOF_")).map(m=>({m,f:[...m.pbrMetallicRoughness.baseColorFactor],a:m.getAlphaMode?m.getAlphaMode():"OPAQUE"}))}
+function setRoof(on,silent){
+  roofOn=on;$("#roofSw").setAttribute("aria-checked",on);$("#v-explore").classList.toggle("roofon",on&&roofMats.length>0);
+  roofMats.forEach(r=>{if(on){r.m.setAlphaMode(r.a);r.m.pbrMetallicRoughness.setBaseColorFactor(r.f)}else{r.m.setAlphaMode("BLEND");r.m.pbrMetallicRoughness.setBaseColorFactor([r.f[0],r.f[1],r.f[2],0])}});
+  if(!on&&!silent)toast(t("roofOff"))}
+$("#roofSw").onclick=()=>setRoof(!roofOn,true);
+
+// ---------- Info sheet ----------
+function openSheet(id){
+  const h=H.find(x=>x.id===id),[title,text]=C[lang][id];
+  sheet.innerHTML=`<button class="xbtn" aria-label="${t("close")}">×</button><h2>${title}</h2><p>${text}</p>
+   ${h.tint?`<div class="tint" id="sTint"></div>`:""}
+   <div class="row"><button class="b" id="listenB" data-listen>${t("listen")}</button><button class="b prim" id="collectB" ${got.has(id)?"disabled":""}>${got.has(id)?t("collected"):t("collect")}</button>${SHOP[id]?`<button class="b" id="priceB">${t("priceBtn")}</button>`:""}</div>
+   ${shopBox(id,"shopB")}
+   <p class="tag">${t("aiTag")}</p>`;
+  sheet.classList.add("on");sheet.dataset.id=id;
+  sheet.querySelector(".xbtn").onclick=()=>{sheet.classList.remove("on");stopSpeech()};
+  sheet.querySelector("#listenB").onclick=()=>{unlock("listen");speak(id,text)};
+  sheet.querySelector("#collectB").onclick=e=>{unlock(id);e.target.disabled=true;e.target.textContent=t("collected")};
+  if(SHOP[id])sheet.querySelector("#priceB").onclick=()=>sheet.querySelector("#shopB").classList.toggle("on");
+  if(h.tint)tintRow(sheet.querySelector("#sTint"),mv,TINT[id].pav);
+  if(!h.out&&roofOn&&roofMats.length)setRoof(false);
+  mv.cameraTarget=h.p.map(v=>v+"m").join(" ");mv.cameraOrbit="-12deg 74deg 5.5m";
+}
+H.forEach(h=>{const b=document.createElement("button");b.className="hs"+(h.out?"":" in");b.slot="hotspot-"+h.id;b.dataset.position=h.p.map(v=>v+"m").join(" ");
+  b.dataset.normal=h.n.join(" ");b.dataset.visibilityAttribute="visible";b.setAttribute("aria-label",h.id);b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${rainbowFlower()}</svg>`;
+  b.onclick=()=>openSheet(h.id);mv.appendChild(b)});
+
+// ---------- Shop portal: real products from the official LV India site (MRP incl. taxes, checked Dec 2026) ----------
+const SHOP={
+ bag:{n:"LV x TM Speedy 25",c:"M13085",p:"₹3,10,000",m:"mExact",u:"https://in.louisvuitton.com/eng-in/products/lv-x-tm-speedy-25-autres-toiles-monogram-nvprod5940158v/M13085"},
+ trunks:{n:"LV x TM Speedy Trunk 20",c:"M27833",p:"₹12,50,000",m:"mClose",u:"https://in.louisvuitton.com/eng-in/products/lv-x-tm-speedy-trunk-20-autres-toiles-monogram-nvprod7220004v/M27833"},
+ sneakers:{n:"LV x TM LV Trainer Sneaker",c:"1AHEL5",p:"₹1,45,000",m:"mClose",u:"https://in.louisvuitton.com/eng-in/products/lv-x-tm-lv-trainer-sneaker-nvprod5890026v/1AHEL5"},
+ charms:{n:"LV x TM Cherry Blossom Bag Charm",c:"M02485",p:"₹80,000",m:"mClose",u:"https://in.louisvuitton.com/eng-in/products/lv-x-tm-cherry-blossom-bag-charm-s00-nvprod6110157v/M02485"},
+ cap:{n:"LV x TM LV Get Ready Cap",c:"M5458M",p:null,m:"mExact",u:"https://in.louisvuitton.com/eng-in/women/accessories/hats-and-gloves/_/N-tmixwg8"},
+ centre:{n:"Louis Vuitton x Murakami",c:null,p:null,m:"mColl",u:"https://in.louisvuitton.com/eng-in/women/louis-vuitton-x-murakami/_/N-twrnu00"}};
+function shopInner(id){const x=SHOP[id];if(!x)return"";
+ return `<div class="nm">${x.n}</div>${x.c?`<div class="code">${x.c}</div>`:""}<div class="pr${x.p?"":" no"}">${x.p||t("seeSite")}</div><span class="tagm">${t(x.m)}</span>
+ <div class="note">${x.p?t("mrp")+". ":""}${t("shopDisc")}</div><a class="b prim" href="${x.u}" target="_blank" rel="noopener noreferrer">${t("viewLV")} ↗</a>`}
+const shopBox=(id,bid)=>SHOP[id]?`<div class="shopbox" id="${bid}">${shopInner(id)}</div>`:"";
+
+// ---------- Colourway swap: recolours the real 3D materials (best on the white products) ----------
+const TINT={sneakers:{pav:["pbr_material.006"]},cap:{pav:["pbr_material.009"]}};
+const TCOL=[null,"#ffb3cb","#9ad7f5","#ffe58a","#b4e5a8","#cbbcff"],origF=new WeakMap();
+function tintModel(viewer,names,hex){
+  const ms=(viewer.model&&viewer.model.materials)||[];
+  ms.forEach(m=>{if(names&&!names.includes(m.name))return;
+    if(!origF.has(m))origF.set(m,[...m.pbrMetallicRoughness.baseColorFactor]);
+    const o=origF.get(m);
+    if(!hex){m.pbrMetallicRoughness.setBaseColorFactor(o);return}
+    const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+    m.pbrMetallicRoughness.setBaseColorFactor([o[0]*c[0],o[1]*c[1],o[2]*c[2],o[3]])})}
+function tintRow(el,viewer,names){
+  el.innerHTML=TCOL.map((c,i)=>`<button style="background:${c||"linear-gradient(135deg,#fff 50%,#d4d4d4 50%)"}" aria-pressed="${i==0}" aria-label="${i?"colour "+i:"original"}" data-c="${c||""}"></button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));tintModel(viewer,names,b.dataset.c||null)})}
+
+// ---------- Guided tour: camera glides stop to stop while the narration plays once ----------
+const TOUR=["flower","centre","bag","trunks","sneakers","charms","cap","led"];
+let tourOn=false,tourI=0,tourTok=0;
+const waitSpeech=(key,max=32000)=>new Promise(res=>{const t0=performance.now();const iv=setInterval(()=>{if(!tourOn||speakingKey!==key||performance.now()-t0>max){clearInterval(iv);res()}},300)});
+async function tourStep(){
+  if(!tourOn)return;const tok=++tourTok,id=TOUR[tourI],text=C[lang][id][1];
+  $("#tourLbl").textContent=t("tourLbl")(tourI+1,TOUR.length,C[lang][id][0]);
+  openSheet(id);stopSpeech();speak(id,text);
+  const key=lang+":"+id,minMs=Math.min(14000,Math.max(4500,text.length*55));
+  await Promise.all([waitSpeech(key),new Promise(r=>setTimeout(r,minMs))]);
+  if(!tourOn||tok!==tourTok)return;
+  await new Promise(r=>setTimeout(r,900));if(!tourOn||tok!==tourTok)return;
+  if(tourI<TOUR.length-1){tourI++;tourStep()}else endTour(true)}
+function startTour(){if(tourOn){endTour();return}
+  tourOn=true;tourI=0;stopSpeech();$("#hint").classList.add("off");$("#tourBar").classList.add("on");$("#tourBtn").textContent=t("tourStop");
+  mv.setAttribute("interpolation-decay","180");if(roofOn&&roofMats.length)setRoof(false,true);tourStep()}
+function endTour(done){tourOn=false;tourTok++;stopSpeech();$("#tourBar").classList.remove("on");$("#tourBtn").textContent=t("tour");mv.setAttribute("interpolation-decay","50");if(done)toast(t("tourDone"))}
+$("#tourBtn").onclick=startTour;$("#tStop").onclick=()=>endTour();
+$("#tNext").onclick=()=>{if(!tourOn)return;stopSpeech();if(tourI<TOUR.length-1){tourI++;tourStep()}else endTour(true)};
+$("#tPrev").onclick=()=>{if(!tourOn)return;stopSpeech();tourI=Math.max(0,tourI-1);tourStep()};
+
+// ---------- Model events / AR ----------
+mv.addEventListener("progress",e=>{$("#bar i").style.width=Math.round(e.detail.totalProgress*100)+"%"});
+mv.addEventListener("load",()=>{$("#loader").classList.add("done");findRoof();if(roofMats.length)setRoof(false,true);
+  setTimeout(()=>{const ok=mv.canActivateAR;$("#arLife").hidden=!ok;$("#arTable").hidden=!ok;$("#noar").style.display=ok?"none":"block"},500)});
+mv.addEventListener("error",()=>{$("#loader").innerHTML="<div>lv_pavilion_web.glb not found next to index.html</div>"});
+function startAR(table){if(!roofOn)setRoof(true,true);mv.scale=table?"0.04 0.04 0.04":"1 1 1";mv.arScale=table?"auto":"fixed";unlock("ar");mv.activateAR()}
+$("#arLife").onclick=()=>startAR(false);$("#arTable").onclick=()=>startAR(true);
+mv.addEventListener("ar-status",e=>{if(e.detail.status==="not-presenting")mv.scale="1 1 1"});
+$("#reset").onclick=()=>{mv.cameraTarget="auto auto auto";mv.cameraOrbit="-22deg 58deg auto";sheet.classList.remove("on");stopSpeech();if(!roofOn)setRoof(true,true)};
+$("#v-explore").addEventListener("pointerdown",()=>$("#hint").classList.add("off"),{once:true});
+let camT=0;mv.addEventListener("camera-change",()=>{const n=performance.now();if(n-camT<220)return;camT=n;const o=mv.getCameraOrbit();$("#v-explore").classList.toggle("far",o.phi>1.28&&o.radius>9)});
+
+// ---------- Standalone product viewer ----------
+let curProd=null;
+function inStore(id){show("explore");setTimeout(()=>openSheet(id),60)}
+function fillProduct(){const c=C[lang][curProd];$("#pTitle").textContent=c[0];$("#pText").textContent=c[1];pmv.alt=c[0];$("#pShop").innerHTML=shopInner(curProd);$("#pPrice").style.display=SHOP[curProd]?"":"none"}
+function openProduct(id){curProd=id;show("product");fillProduct();$("#pShop").classList.remove("on");$("#pTint").style.display="none";$("#pAR").hidden=true;const l=$("#ploader");l.style.display="grid";l.textContent=t("loading");pmv.src=PM[id]}
+pmv.addEventListener("load",()=>{$("#ploader").style.display="none";if(TINT[curProd]){$("#pTint").style.display="flex";tintRow($("#pTint"),pmv,null)}setTimeout(()=>{$("#pAR").hidden=!pmv.canActivateAR},400)});
+pmv.addEventListener("error",()=>{const l=$("#ploader");l.style.display="grid";l.textContent=t("noModel")+" "+PM[curProd]});
+$("#pback").onclick=()=>show("products");
+$("#pStore").onclick=()=>inStore(curProd);
+$("#pAR").onclick=()=>{unlock("ar");pmv.activateAR()};
+$("#pPrice").onclick=()=>$("#pShop").classList.toggle("on");
+$("#pListen").setAttribute("data-listen","");
+$("#pListen").onclick=()=>{unlock("listen");speak(curProd,C[lang][curProd][1])};
+
+// ---------- Views ----------
+function show(v){if(tourOn&&v!=="explore")endTour();stopSpeech();document.body.classList.toggle("canvas",v==="explore"||v==="product");
+  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  $$(".navpill button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===(v==="product"?"products":v)));
+  if(v!=="product"&&pmv.getAttribute("src"))pmv.removeAttribute("src");
+  if(v!=="explore")sheet.classList.remove("on");
+  if(v==="about")unlock("about");
+  $$(".view.on").forEach(s=>{if(v!=="explore"&&v!=="product")s.scrollTop=0});
+  if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}
+$$(".navpill button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+// ---------- Renderers ----------
+function renderProducts(){$("#prodGrid").innerHTML=Object.keys(PM).map((id,i)=>`<article class="pcard glass" style="--c:${PCOL[i]}"><div class="frame"><span class="chip">${CAT[lang][id]}</span><img src="${posterOf(id)}" alt="${C[lang][id][0]}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{innerHTML:flowerSVG(PAL[0])}).firstChild)"></div>
+  <div class="pbody"><h3>${C[lang][id][0]}</h3><p>${C[lang][id][1]}</p><div class="row"><button class="b prim" data-p="${id}">${t("show3d")}</button><button class="b" data-s="${id}">${t("inStore")}</button>${SHOP[id]?`<button class="b" data-pr="${id}">${t("priceBtn")}</button>`:""}</div>${shopBox(id,"sb-"+id)}</div></article>`).join("");
+  $$("[data-pr]").forEach(b=>b.onclick=()=>$("#sb-"+b.dataset.pr).classList.toggle("on"));
+  $$("[data-p]").forEach(b=>b.onclick=()=>openProduct(b.dataset.p));$$("[data-s]").forEach(b=>b.onclick=()=>inStore(b.dataset.s))}
+function keyLabel(k){if(C[lang][k])return C[lang][k][0];return {ar:t("kAr"),listen:t("listen"),share:t("kShare"),about:t("kAbout")}[k]}
+function renderGarden(){const n=KEYS.filter(k=>got.has(k)).length;
+  $("#garden").innerHTML=KEYS.map((k,i)=>`<div class="slot glass ${got.has(k)?"":"lock"}" style="--c:${PAL[i][0]}">${flowerSVG(PAL[i])}<span>${keyLabel(k)}</span></div>`).join("");
+  $("#ring").style.setProperty("--p",n/12*100);$("#ringTxt").innerHTML=`${n}<small>/12</small>`;$("#gCount").textContent=t("gCount")(n)}
+function renderAbout(){$("#aStory").textContent=t("aStory");$("#aDisc").textContent=t("aDisc");
+  const card=(a,i)=>`<div class="card glass" style="--c:${COLS[i%4]}"><div class="n">${i+1}</div><h3>${a[0]}</h3><p>${a[1]}</p></div>`;
+  $("#howCards").innerHTML=t("how").map(card).join("");$("#aiCards").innerHTML=t("ai").map(card).join("");
+  $("#stats").innerHTML=[[Object.keys(PM).length,"statP"],[H.length,"statH"],[3,"statL"],[12,"statF"]].map(([n,k],i)=>`<div class="stat glass" style="--c1:${COLS[i]};--c2:${COLS[(i+1)%4]}"><b>${n}</b><span>${t(k)}</span></div>`).join("");
+  $("#herof").innerHTML=rainbowFlower()}
+function applyLang(){document.documentElement.lang=lang;
+  $$("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string")e.textContent=v});
+  $$(".langpill button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  $$("[data-foot]").forEach(f=>f.innerHTML="LivingPavilion · Louis Vuitton × Takashi Murakami AR concept<br>A student concept by Sharmad Kelkar · NIFT Fashion Communication · AR, VR &amp; AI");
+  renderProducts();renderGarden();renderAbout();if(curProd)fillProduct();if(sheet.classList.contains("on"))openSheet(sheet.dataset.id)}
+$$(".langpill button").forEach(b=>b.onclick=()=>{if(lang===b.dataset.l)return;if(tourOn)endTour();stopSpeech();lang=b.dataset.l;applyLang()});
+
+// ---------- Share card ----------
+$("#share").onclick=()=>{
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#1b1b1f");g.addColorStop(1,"#000");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle="#fff";x.textAlign="center";x.font="650 88px Inter, sans-serif";x.fillText("LivingPavilion",540,150);
+  x.font="500 32px Inter, sans-serif";x.fillStyle="rgba(255,255,255,.6)";x.fillText("Louis Vuitton × Murakami AR concept",540,205);
+  KEYS.forEach((k,i)=>{const cx=170+(i%4)*247,cy=420+Math.floor(i/4)*270,on=got.has(k);x.save();x.translate(cx,cy);x.globalAlpha=on?1:.16;
+    for(let j=0;j<8;j++){x.save();x.rotate(j*Math.PI/4);x.fillStyle=j%2?PAL[i][0]:PAL[i][1];x.beginPath();x.ellipse(0,-62,28,52,0,0,7);x.fill();x.restore()}
+    x.fillStyle="#fff";x.beginPath();x.arc(0,0,48,0,7);x.fill();x.fillStyle="#ffd60a";x.beginPath();x.arc(0,0,37,0,7);x.fill();
+    x.fillStyle="#2b0f14";x.beginPath();x.arc(-13,-10,5,0,7);x.arc(13,-10,5,0,7);x.fill();x.lineWidth=6;x.lineCap="round";x.strokeStyle="#2b0f14";x.beginPath();x.arc(0,4,20,.25,Math.PI-.25);x.stroke();x.restore()});
+  x.fillStyle="#fff";x.font="650 72px Inter, sans-serif";x.fillText(`${KEYS.filter(k=>got.has(k)).length} / 12`,540,1235);
+  x.fillStyle="rgba(255,255,255,.45)";x.font="26px Inter, sans-serif";x.fillText("Student concept · not an official Louis Vuitton or Murakami product",540,1300);
+  c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-living-pavilion-garden.png";a.click();unlock("share")})};
+
+// ---------- Model loading: warm the cache while the landing plays, parse only when the visitor enters ----------
+let modelStarted=false;
+function startModel(){if(modelStarted)return;modelStarted=true;mv.src=mv.dataset.src}
+fetch(mv.dataset.src,{cache:"force-cache"}).catch(()=>{});
+(async()=>{let env=_q.get("environment-image")||"img/env.hdr";
+ try{if(env!=="neutral"&&env!=="legacy"){const r=await fetch(env,{method:"HEAD"});if(!r.ok)env="neutral"}}catch(e){env="neutral"}
+ mv.setAttribute("environment-image",env);pmv.setAttribute("environment-image",env)})();
+// ---------- Welcome ----------
+$("#bigflower").innerHTML=rainbowFlower();
+$("#brandflower").innerHTML=rainbowFlower();
+$("#enter").onclick=()=>{$("#welcome").classList.add("gone");setTimeout(()=>{$("#welcome").style.display="none"},800);startModel();const v=location.hash.slice(1);show(["products","garden","about"].includes(v)?v:"explore");speak("welcome",t("welcomeLine"),true)};
+applyLang();show("explore");
+</script>
+</body>
+</html>
